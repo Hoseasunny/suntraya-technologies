@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Atom, BrainCircuit,
-  Code2, Database, Fingerprint, Globe2, Menu, Network, ShieldCheck,
-  Sparkles, X, Zap,
+  ArrowDownRight, ArrowUpRight, Atom, BrainCircuit,
+  Code2, Database, Globe2, Menu, Network, ShieldCheck,
+  Sparkles, X,
 } from 'lucide-react'
 
 const services = [
