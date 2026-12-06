@@ -26,7 +26,9 @@ npm run preview
 
 GitHub Pages serves the static site at `https://hoseasunny.github.io/suntraya-technologies/`. The Pages workflow builds the Vite application and deploys `dist/`.
 
-Page copy and structured service content are maintained with the application source and Markdown project documentation; longer research notes and future articles belong in `content/` as Markdown.\n\nThe frontend reads `VITE_API_BASE_URL` at build time. Set this as a GitHub Actions repository variable to the deployed Worker URL (for example, `https://suntraya-site-api.<account>.workers.dev`). Until this variable and the Worker secrets are configured, contact and newsletter forms clearly report that the service is not connected.
+Page copy and structured service content are maintained with the application source and Markdown project documentation; longer research notes and future articles belong in `content/` as Markdown.
+
+The frontend reads `VITE_API_BASE_URL` at build time. Set this as a GitHub Actions repository variable to the deployed Worker URL (for example, `https://suntraya-site-api.<account>.workers.dev`). Until this variable and the Worker secrets are configured, contact and newsletter forms clearly report that the service is not connected.
 
 ## Serverless API
 
