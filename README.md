@@ -52,7 +52,7 @@ Set `ALLOWED_ORIGINS` in `worker/wrangler.toml` to the exact deployed website or
 - Contact fields are length- and format-validated; a hidden honeypot catches basic bot submissions.
 - API responses disable caching and avoid reflecting submitted personal data.
 - Do not add analytics until a privacy notice, retention policy and consent approach are ready.
-- Before public launch, add an appropriate privacy notice and verify the email sender/domain configuration.
+- Review the published privacy notice and verify the email sender/domain configuration before promoting the forms.
 - CORS is not authentication or a complete anti-abuse system. Add Cloudflare rate limiting/Turnstile before promoting public forms at scale.
 
 ## Content and claims
