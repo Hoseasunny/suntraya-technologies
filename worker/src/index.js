@@ -33,7 +33,7 @@ export default {
     try { body = await request.json(); } catch { return json({ error: "Invalid request" }, 400, origin); }
     if (body && typeof body.website === "string" && body.website.trim()) return json({ ok: true }, 200, origin);
 
-    if (url.pathname === "/contact") {
+    if (!env.RESEND_API_KEY || !env.CONTACT_FROM || !env.CONTACT_TO) return json({ error: "The message service is not configured." }, 503, origin);\n\n    if (url.pathname === "/contact") {
       const { name, email, topic, message } = body || {};
       if (typeof name !== "string" || name.trim().length < 2 || name.length > 100 ||
           !validEmail(email) || typeof message !== "string" || message.trim().length < 10 || message.length > 4000) {
