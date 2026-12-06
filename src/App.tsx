@@ -1,201 +1,48 @@
-import { useState } from 'react'
-import {
-  ArrowDownRight, ArrowUpRight, Atom, BrainCircuit,
-  Code2, Database, Globe2, Menu, Network, ShieldCheck,
-  Sparkles, X,
-} from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import type { FormEvent, ReactNode } from 'react'
+import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { ArrowDownRight, ArrowUpRight, Atom, BrainCircuit, Check, Code2, Database, Globe2, Menu, Network, Search, ShieldCheck, Sparkles, X } from 'lucide-react'
 
-const services = [
-  {
-    number: '01',
-    icon: Code2,
-    title: 'Software engineering',
-    description: 'Thoughtful digital products, web platforms and software systems built around real problems.',
-    tags: ['Product development', 'Web platforms', 'Systems'],
-  },
-  {
-    number: '02',
-    icon: BrainCircuit,
-    title: 'Artificial intelligence',
-    description: 'Intelligent capabilities that help people and organisations make better use of information.',
-    tags: ['Applied AI', 'Machine learning', 'Intelligent tools'],
-  },
-  {
-    number: '03',
-    icon: ShieldCheck,
-    title: 'Cybersecurity',
-    description: 'A security-minded approach to protecting digital environments, data and connected systems.',
-    tags: ['Security engineering', 'Risk awareness', 'Resilience'],
-  },
-  {
-    number: '04',
-    icon: Database,
-    title: 'Data science & analytics',
-    description: 'Turning complex data into clearer understanding, useful insight and informed decisions.',
-    tags: ['Data analysis', 'Visualisation', 'Decision support'],
-  },
-  {
-    number: '05',
-    icon: Network,
-    title: 'Automation & robotics',
-    description: 'Exploring connected systems and automation that make processes more capable and efficient.',
-    tags: ['Workflow automation', 'Connected systems', 'Robotics'],
-  },
-  {
-    number: '06',
-    icon: Globe2,
-    title: 'Digital solutions',
-    description: 'Practical technology experiences designed to connect services, people and opportunities.',
-    tags: ['Digital experiences', 'Integration', 'Technology strategy'],
-  },
+const disciplines = [
+  { slug:'software-engineering', number:'01', icon:Code2, title:'Software engineering', intro:'Useful software, carefully engineered.', description:'We explore how thoughtful software engineering can turn complex requirements into reliable, accessible digital products and systems.', areas:['Web applications and platforms','Product engineering','API and systems integration','Software architecture'] },
+  { slug:'artificial-intelligence', number:'02', icon:BrainCircuit, title:'Artificial intelligence', intro:'Make information more useful.', description:'We investigate practical applications of artificial intelligence and machine learning, with attention to usefulness, transparency and responsible development.', areas:['Applied machine learning','Intelligent assistants and tools','Natural language applications','AI prototyping and evaluation'] },
+  { slug:'cybersecurity', number:'03', icon:ShieldCheck, title:'Cybersecurity', intro:'Build with security in mind.', description:'Security belongs in the design process. Our focus is on understanding digital risk and exploring ways to strengthen systems, data and user trust.', areas:['Security engineering principles','Application security','Security awareness and assessment','Privacy-conscious design'] },
+  { slug:'data-science', number:'04', icon:Database, title:'Data science & analytics', intro:'Find clarity in complex data.', description:'We explore analytical methods that help turn raw information into clear insight, better questions and more informed decisions.', areas:['Data analysis and exploration','Predictive modelling research','Data visualisation','Decision-support tools'] },
+  { slug:'automation-robotics', number:'05', icon:Network, title:'Automation & robotics', intro:'Connect processes to possibility.', description:'We are interested in systems that reduce repetitive work, connect information and extend what people and machines can accomplish.', areas:['Workflow automation','Process integration','Connected systems','Robotics exploration'] },
+  { slug:'digital-solutions', number:'06', icon:Globe2, title:'Digital solutions', intro:'Technology shaped around people.', description:'Digital solutions bring services, information and people together through accessible experiences and carefully selected technology.', areas:['Digital experience design','Service platforms','Technology strategy','Digital transformation concepts'] },
 ]
-
-function BrandMark({ compact = false }: { compact?: boolean }) {
-  return (
-    <svg className={compact ? 'brand-mark compact' : 'brand-mark'} viewBox="0 0 100 100" role="img" aria-label="SUNTRAYA sunrise S mark">
-      <defs>
-        <linearGradient id="s-blue" x1="12%" y1="5%" x2="88%" y2="95%">
-          <stop offset="0%" stopColor="#2587ff" />
-          <stop offset="100%" stopColor="#073cba" />
-        </linearGradient>
-      </defs>
-      <path d="M70 27 C60 12 34 13 22 27 C8 44 20 54 42 57 C62 60 76 67 69 81 C62 95 39 96 23 85"
-        fill="none" stroke="url(#s-blue)" strokeWidth="13" strokeLinecap="round" />
-      <path d="M19 75 C35 79 57 72 70 58" fill="none" stroke="#ff920e" strokeWidth="5.5" strokeLinecap="round" />
-      <path d="M47 20 A21 21 0 0 1 81 30" fill="none" stroke="#ff920e" strokeWidth="5" strokeLinecap="round" />
-      <path d="M64 10 L65 2 M76 13 L82 5 M53 13 L47 6 M85 22 L94 19" stroke="#ff920e" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="66" cy="19" r="5" fill="#ff920e" />
-    </svg>
-  )
+const pages = [
+  {title:'Home',path:'/',description:'The SUNTRAYA vision and technology capabilities.'},
+  {title:'About',path:'/about',description:'Our purpose, vision and principles.'},
+  {title:'Services',path:'/services',description:'Explore our six technology disciplines.'},
+  {title:'Research',path:'/research',description:'Ideas, experiments and technical explorations.'},
+  {title:'Careers',path:'/careers',description:'Future opportunities and ways to connect.'},
+  {title:'Contact',path:'/contact',description:'Start a conversation with SUNTRAYA.'},
+  {title:'Privacy',path:'/privacy',description:'How the website handles information.'},
+  ...disciplines.map(d=>({title:d.title,path:'/services/'+d.slug,description:d.intro})),
+]
+function Mark({small=false}:{small?:boolean}) { return <svg className={small?'mark small':'mark'} viewBox="0 0 100 100" role="img" aria-label="SUNTRAYA sunrise S symbol"><path d="M70 27C60 12 34 13 22 27 8 44 20 54 42 57s34 10 27 24-30 15-46 4" fill="none" stroke="#0b4fd9" strokeWidth="13" strokeLinecap="round"/><path d="M19 75c16 4 38-3 51-17M47 20a21 21 0 0 1 34 10" fill="none" stroke="#ff8c00" strokeWidth="5.5" strokeLinecap="round"/><path d="m64 10 1-8m11 11 6-8m-29 8-6-7m38 16 9-3" stroke="#ff8c00" strokeWidth="3" strokeLinecap="round"/></svg> }
+function Header() {
+  const [open,setOpen]=useState(false),[searchOpen,setSearchOpen]=useState(false),[query,setQuery]=useState('')
+  const results=useMemo(()=>query.trim()?pages.filter(p=>(p.title+' '+p.description).toLowerCase().includes(query.toLowerCase())).slice(0,7):[],[query])
+  const close=()=>{setOpen(false);setSearchOpen(false)}
+  return <><div className="topline"><span className="live-dot"/> AN EMERGING TECHNOLOGY COMPANY <span className="topline-right">BUILDING INTELLIGENCE. CREATING POSSIBILITIES.</span></div><header className="header"><Link to="/" className="brand" onClick={close}><Mark/><span><b>SUNTRAYA</b><small>TECHNOLOGIES</small></span></Link><button className="mobile-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button><nav className={open?'nav open':'nav'}><NavLink to="/about" onClick={close}>About</NavLink><NavLink to="/services" onClick={close}>Services</NavLink><NavLink to="/research" onClick={close}>Research</NavLink><NavLink to="/careers" onClick={close}>Careers</NavLink><button className="search-trigger" onClick={()=>setSearchOpen(!searchOpen)} aria-label="Search website"><Search size={17}/></button><Link className="nav-cta" to="/contact" onClick={close}>Contact <ArrowUpRight size={15}/></Link></nav></header>{searchOpen&&<div className="search-panel"><div className="search-inner"><Search/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search SUNTRAYA..." aria-label="Search website"/><button onClick={close} aria-label="Close search"><X/></button></div>{query&&<div className="search-results">{results.length?results.map(r=><Link key={r.path} to={r.path} onClick={close}><span>{r.title}</span><small>{r.description}</small><ArrowUpRight size={15}/></Link>):<p>No matching pages found.</p>}</div>}</div>}</>
 }
-
-function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const closeMenu = () => setMenuOpen(false)
-
-  return (
-    <>
-      <div className="announcement">
-        <span className="announcement-dot" />
-        An independent technology company in the making
-        <span className="announcement-right">Ideas into intelligent solutions <ArrowUpRight size={13} /></span>
-      </div>
-
-      <header className="site-header">
-        <a className="brand" href="#home" onClick={closeMenu} aria-label="SUNTRAYA Technologies home">
-          <BrandMark />
-          <span className="brand-type">
-            <strong>SUNTRAYA</strong>
-            <small>TECHNOLOGIES</small>
-          </span>
-        </a>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen}>
-          {menuOpen ? <X /> : <Menu />}
-        </button>
-        <nav className={menuOpen ? 'main-nav open' : 'main-nav'} aria-label="Main navigation">
-          <a href="#about" onClick={closeMenu}>Our thinking</a>
-          <a href="#capabilities" onClick={closeMenu}>Capabilities</a>
-          <a href="#principles" onClick={closeMenu}>Principles</a>
-          <a className="nav-contact" href="#contact" onClick={closeMenu}>Start a conversation <ArrowUpRight size={15} /></a>
-        </nav>
-      </header>
-
-      <main>
-        <section className="hero" id="home">
-          <div className="hero-grid" />
-          <div className="hero-copy">
-            <div className="eyebrow eyebrow-light"><span /> TECHNOLOGY WITH INTENTION</div>
-            <h1>Build what<br />moves <em>tomorrow.</em></h1>
-            <p className="hero-lede">We bring software, intelligence and thoughtful engineering together to turn complex challenges into meaningful possibilities.</p>
-            <div className="hero-actions">
-              <a className="button button-orange" href="#capabilities">Explore our capabilities <ArrowUpRight size={17} /></a>
-              <a className="text-link light-link" href="#about">Discover SUNTRAYA <ArrowDownRight size={16} /></a>
-            </div>
-            <div className="hero-footnote"><span className="hero-line" /> BUILDING INTELLIGENCE. CREATING POSSIBILITIES.</div>
-          </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="art-orbit orbit-one" />
-            <div className="art-orbit orbit-two" />
-            <div className="art-sun"><span /><span /><span /><span /><span /><span /></div>
-            <div className="art-core"><BrandMark compact /></div>
-            <div className="art-coordinate coord-top">01 / VISION</div>
-            <div className="art-coordinate coord-bottom">POSSIBILITY IS A STARTING POINT</div>
-            <div className="art-cross cross-one" />
-            <div className="art-cross cross-two" />
-          </div>
-          <div className="hero-index"><span>01</span><i /> A NEW KIND OF POSSIBILITY</div>
-        </section>
-
-        <section className="intro section-wrap" id="about">
-          <div className="section-kicker"><span>01</span> / WHO WE ARE</div>
-          <div className="intro-content">
-            <h2>Technology should do more than work.<br /><span>It should move things forward.</span></h2>
-            <div className="intro-bottom">
-              <p>SUNTRAYA is an emerging technology company exploring the intersection of intelligent software, secure systems and human possibility. We believe the best technology starts with understanding the problem — then building with purpose.</p>
-              <a className="round-link" href="#principles" aria-label="Read our principles"><ArrowDownRight /></a>
-            </div>
-          </div>
-        </section>
-
-        <section className="capabilities section-wrap" id="capabilities">
-          <div className="section-heading">
-            <div>
-              <div className="section-kicker"><span>02</span> / WHAT WE EXPLORE</div>
-              <h2>Connected capabilities.<br /><span>One forward direction.</span></h2>
-            </div>
-            <p>Different disciplines. Shared curiosity. A practical focus on creating technology that makes a difference.</p>
-          </div>
-          <div className="service-grid">
-            {services.map((service) => {
-              const Icon = service.icon
-              return (
-                <article className="service-item" key={service.number}>
-                  <div className="service-top"><span>{service.number}</span><Icon size={23} strokeWidth={1.6} /></div>
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                  <div className="service-tags">{service.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-                  <div className="service-arrow"><ArrowUpRight size={18} /></div>
-                </article>
-              )
-            })}
-          </div>
-        </section>
-
-        <section className="manifesto" id="principles">
-          <div className="manifesto-pattern" />
-          <div className="manifesto-inner">
-            <div className="section-kicker kicker-orange"><span>03</span> / WHAT GUIDES US</div>
-            <div className="manifesto-layout">
-              <h2>Progress is<br />never <em>accidental.</em></h2>
-              <div className="principles-list">
-                <div><span>01</span><strong>Think deeply.</strong><p>Understand the challenge before reaching for a solution.</p></div>
-                <div><span>02</span><strong>Build responsibly.</strong><p>Make security, usefulness and trust part of the process.</p></div>
-                <div><span>03</span><strong>Keep moving.</strong><p>Stay curious, learn continuously and improve what comes next.</p></div>
-              </div>
-            </div>
-            <div className="manifesto-bottom"><span>CLARITY IN THINKING. PURPOSE IN BUILDING.</span><Sparkles size={19} /></div>
-          </div>
-        </section>
-
-        <section className="closing section-wrap" id="contact">
-          <div className="closing-symbol"><BrandMark /></div>
-          <div className="closing-copy">
-            <div className="section-kicker"><span>04</span> / THE NEXT CHAPTER</div>
-            <h2>Possibility is<br /><span>worth building.</span></h2>
-            <p>We are at the beginning of the journey. If you share an interest in technology, thoughtful problem-solving or building something meaningful, stay connected as SUNTRAYA takes shape.</p>
-            <a className="button button-blue" href="https://github.com/Hoseasunny/suntraya-technologies" target="_blank" rel="noreferrer">Follow our progress on GitHub <ArrowUpRight size={17} /></a>
-          </div>
-          <div className="closing-stamp"><Atom size={30} /><span>IDEAS<br />IN MOTION</span></div>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <a className="footer-brand" href="#home"><BrandMark compact /><span>SUNTRAYA <small>TECHNOLOGIES</small></span></a>
-        <p>Building Intelligence. Creating Possibilities.</p>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} SUNTRAYA TECHNOLOGIES. All rights reserved.</span><a href="#home">BACK TO TOP ↑</a></div>
-      </footer>
-    </>
-  )
-}
-
+function Footer(){return <footer className="footer"><div className="footer-main"><Link to="/" className="brand footer-brand"><Mark small/><span><b>SUNTRAYA</b><small>TECHNOLOGIES</small></span></Link><p>Building Intelligence.<br/>Creating Possibilities.</p><div className="footer-links"><Link to="/about">About</Link><Link to="/services">Services</Link><Link to="/research">Research</Link><Link to="/careers">Careers</Link><Link to="/contact">Contact</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} SUNTRAYA TECHNOLOGIES</span><span>AN EMERGING TECHNOLOGY COMPANY</span><a href="#top">BACK TO TOP ↑</a></div></footer>}
+function Kicker({children}:{children:string}){return <div className="kicker"><i/>{children}</div>}
+function Home(){return <><section className="hero"><div className="hero-grid"/><div className="hero-copy"><Kicker>TECHNOLOGY WITH INTENTION</Kicker><h1>Build what<br/>moves <em>tomorrow.</em></h1><p>We bring software, intelligence and thoughtful engineering together to turn complex challenges into meaningful possibilities.</p><div className="actions"><Link className="btn orange" to="/services">Explore our capabilities <ArrowUpRight/></Link><Link className="underlink" to="/about">Discover SUNTRAYA <ArrowDownRight/></Link></div><div className="hero-note">A NEW KIND OF POSSIBILITY <span>—</span> 01 / 06</div></div><div className="hero-graphic" aria-hidden="true"><div className="orbit o1"/><div className="orbit o2"/><div className="sun-ring"/><div className="hero-emblem"><Mark/></div><span className="graphic-label gl1">01 / VISION</span><span className="graphic-label gl2">IDEAS IN MOTION</span><i className="graphic-cross"/></div><div className="hero-side">SUNTRAYA / EST. IN PROGRESS</div></section><section className="intro wrap"><div className="section-no">01 / WHO WE ARE</div><div><h2>Technology should do more than work.<br/><span>It should move things forward.</span></h2><div className="intro-bottom"><p>SUNTRAYA is an emerging technology company exploring the intersection of intelligent software, secure systems and human possibility. We believe the best technology starts with understanding the problem — then building with purpose.</p><Link className="circle-link" to="/about" aria-label="Read about SUNTRAYA"><ArrowDownRight/></Link></div></div></section><section className="cap-section"><div className="wrap"><div className="section-head"><div><div className="section-no">02 / WHAT WE EXPLORE</div><h2>Connected capabilities.<br/><span>One forward direction.</span></h2></div><p>Different disciplines. Shared curiosity. A practical focus on creating technology that makes a difference.</p></div><div className="discipline-grid">{disciplines.map(d=><DisciplineCard key={d.slug} item={d}/>)}</div><div className="all-link"><Link to="/services">View all capabilities <ArrowUpRight/></Link></div></div></section><section className="statement"><div className="wrap"><Kicker>03 / WHAT GUIDES US</Kicker><div className="statement-grid"><h2>Progress is<br/>never <em>accidental.</em></h2><div className="principles">{[['01','Think deeply.','Understand the challenge before reaching for a solution.'],['02','Build responsibly.','Make security, usefulness and trust part of the process.'],['03','Keep moving.','Stay curious, learn continuously and improve what comes next.']].map(p=><div key={p[0]}><span>{p[0]}</span><b>{p[1]}</b><p>{p[2]}</p></div>)}</div></div></div></section><section className="closing wrap"><div className="closing-mark"><Mark/></div><div><div className="section-no">04 / THE NEXT CHAPTER</div><h2>Possibility is<br/><span>worth building.</span></h2><p>We are at the beginning of the journey. If you share an interest in technology, thoughtful problem-solving or building something meaningful, stay connected as SUNTRAYA takes shape.</p><Link className="btn blue" to="/contact">Start a conversation <ArrowUpRight/></Link></div><Atom className="closing-atom"/></section></>}
+function DisciplineCard({item}:{item:typeof disciplines[number]}){const Icon=item.icon;return <Link className="discipline-card" to={'/services/'+item.slug}><div className="card-top"><span>{item.number}</span><Icon/></div><h3>{item.title}</h3><p>{item.description}</p><div className="card-bottom">EXPLORE DISCIPLINE <ArrowUpRight/></div></Link>}
+function PageIntro({number,label,title,lead}:{number:string,label:string,title:ReactNode,lead:string}){return <section className="page-intro wrap"><div className="section-no">{number} / {label}</div><h1>{title}</h1><p>{lead}</p></section>}
+function About(){return <><PageIntro number="01" label="ABOUT SUNTRAYA" title={<>A company shaped by<br/><em>what comes next.</em></>} lead="We are building SUNTRAYA around a simple belief: technology has the greatest value when it helps people solve meaningful problems."/><section className="content-band"><div className="wrap two-col"><Kicker>OUR PURPOSE</Kicker><div><h2>Intelligence with purpose.<br/><span>Progress with responsibility.</span></h2><p>SUNTRAYA TECHNOLOGIES is an emerging technology company with interests across software engineering, artificial intelligence, cybersecurity, data science, automation and digital solutions. Our journey is at an early stage: this site shares the direction we are working towards, not a claim of an established delivery record.</p></div></div></section><section className="wrap values-section"><div className="section-no">02 / OUR PRINCIPLES</div><div className="value-list">{[['01','Curiosity','Ask better questions. Explore new approaches. Keep learning.'],['02','Responsibility','Consider safety, privacy, accessibility and long-term impact.'],['03','Craft','Care about the details, the architecture and the experience.'],['04','Possibility','Look beyond what exists while staying grounded in what works.']].map(v=><article key={v[0]}><span>{v[0]}</span><h3>{v[1]}</h3><p>{v[2]}</p></article>)}</div></section></>}
+function Services(){return <><PageIntro number="02" label="CAPABILITIES" title={<>Six disciplines.<br/><em>Shared ambition.</em></>} lead="Our areas of exploration span the technologies shaping how people build, protect, understand and connect the world."/><section className="wrap service-directory"><div className="discipline-grid">{disciplines.map(d=><DisciplineCard key={d.slug} item={d}/>)}</div></section></>}
+function DisciplinePage({slug}:{slug:string}){const d=disciplines.find(x=>x.slug===slug);if(!d)return <NotFound/>;const Icon=d.icon;return <><PageIntro number={d.number} label="TECHNOLOGY DISCIPLINE" title={<>{d.title}<br/><em>{d.intro}</em></>} lead={d.description}/><section className="content-band"><div className="wrap discipline-detail"><div className="detail-icon"><Icon/></div><div><Kicker>AREAS OF INTEREST</Kicker><h2>Questions worth<br/><span>working on.</span></h2><ul>{d.areas.map(a=><li key={a}><Check/>{a}</li>)}</ul><p className="honesty-note">These are areas of focus and exploration, not a list of currently available commercial services.</p><Link className="btn blue" to="/contact">Discuss an idea <ArrowUpRight/></Link></div></div></section><section className="wrap related"><div className="section-no">EXPLORE OTHER DISCIPLINES</div><div className="related-links">{disciplines.filter(x=>x.slug!==slug).slice(0,3).map(x=><Link to={'/services/'+x.slug} key={x.slug}>{x.title}<ArrowUpRight/></Link>)}</div></section></>}
+function Research(){return <><PageIntro number="03" label="RESEARCH & EXPLORATION" title={<>Curiosity is a<br/><em>working method.</em></>} lead="A place for questions, prototypes and technical learning. We intend to share useful explorations as the work develops."/><section className="content-band"><div className="wrap research-grid"><div className="research-symbol"><Sparkles/></div><div><Kicker>THE RESEARCH NOTEBOOK</Kicker><h2>Work in progress.<br/><span>Ideas under examination.</span></h2><p>This section will grow to include technical articles, experiments, prototypes and lessons from our areas of interest. We are not publishing a catalogue of completed research or products before that work exists.</p><div className="status-line"><i/> PUBLICATION PROGRAMME IN DEVELOPMENT</div></div></div></section><section className="wrap values-section"><div className="section-no">POTENTIAL RESEARCH THEMES</div><div className="theme-row">{['Responsible AI','Secure-by-design software','Data for better decisions','Practical automation'].map(t=><span key={t}>{t}<ArrowUpRight/></span>)}</div></section></>}
+function Careers(){return <><PageIntro number="04" label="CAREERS" title={<>Help shape what<br/><em>comes next.</em></>} lead="We want SUNTRAYA to grow through curiosity, integrity and a willingness to solve difficult problems thoughtfully."/><section className="content-band"><div className="wrap two-col"><Kicker>GROW WITH THE IDEA</Kicker><div><h2>Building a team takes<br/><span>more than filling roles.</span></h2><p>Formal roles and recruitment programmes are not yet open. As the company develops, this page will become the home for genuine opportunities across engineering, research, design and operations.</p><Link className="btn blue" to="/contact">Introduce yourself <ArrowUpRight/></Link></div></div></section><section className="wrap values-section"><div className="section-no">WHAT WE VALUE</div><div className="theme-row">{['Curiosity and learning','Careful engineering','Responsible thinking','Collaborative problem-solving'].map(t=><span key={t}>{t}<ArrowUpRight/></span>)}</div></section></>}
+const API=import.meta.env.VITE_API_BASE_URL?.replace(/\/$/,'')
+function Contact(){const [status,setStatus]=useState(''),[busy,setBusy]=useState(false);async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const form=e.currentTarget;setStatus('');if(!API){setStatus('The contact service is not connected yet. Please use the direct email option once it is published.');return}setBusy(true);const data=Object.fromEntries(new FormData(e.currentTarget).entries());try{const r=await fetch(API+'/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw new Error('Request failed');setStatus('Thank you. Your message has been received.');form.reset()}catch{setStatus('We could not send your message. Please try again later.')}finally{setBusy(false)}}return <><PageIntro number="05" label="CONTACT" title={<>Good things begin<br/><em>with a conversation.</em></>} lead="Have a question, an idea or an interest in what SUNTRAYA is building? Send a note and tell us what is on your mind."/><section className="content-band"><div className="wrap contact-layout"><div><Kicker>GET IN TOUCH</Kicker><h2>Start with<br/><span>what matters.</span></h2><p>We welcome thoughtful enquiries, potential collaborations and conversations about technology.</p><div className="direct-contact"><span>DIRECT CONTACT</span><p>Email details will be published here when the company contact address is established.</p></div></div><form className="contact-form" onSubmit={submit}><label>Your name<input name="name" required maxLength={100} autoComplete="name"/></label><label>Email address<input name="email" type="email" required maxLength={254} autoComplete="email"/></label><label>What would you like to discuss?<select name="topic"><option>General enquiry</option><option>Technology and collaboration</option><option>Careers and opportunities</option><option>Research and learning</option><option>Other</option></select></label><label>Your message<textarea name="message" rows={5} required maxLength={4000}/></label><label className="honeypot" aria-hidden="true">Leave this field empty<input name="website" tabIndex={-1} autoComplete="off"/></label><button className="btn blue" disabled={busy}>{busy?'Sending…':'Send message'} <ArrowUpRight/></button>{status&&<p className="form-status" role="status">{status}</p>}<small>We will only use the details you provide to respond to your enquiry.</small></form></div></section><Newsletter/></>}
+function Newsletter(){const [email,setEmail]=useState(''),[status,setStatus]=useState(''),[busy,setBusy]=useState(false);async function submit(e:FormEvent){e.preventDefault();if(!API){setStatus('Newsletter sign-up is not connected yet.');return}setBusy(true);try{const r=await fetch(API+'/newsletter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});if(!r.ok)throw new Error();setStatus('You are on the list. Thank you.');setEmail('')}catch{setStatus('We could not complete your subscription. Please try again later.')}finally{setBusy(false)}}return <section className="newsletter wrap"><div><Kicker>OCCASIONAL NOTES</Kicker><h2>Stay close to<br/><span>what is emerging.</span></h2><p>Updates on ideas, research and the next steps at SUNTRAYA.</p></div><form onSubmit={submit}><label htmlFor="newsletter-email">Email address</label><div><input id="newsletter-email" type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com"/><button disabled={busy} aria-label="Subscribe"><ArrowUpRight/></button></div>{status&&<p role="status">{status}</p>}<small>Occasional updates only. Unsubscribe at any time.</small></form></section>}
+function Privacy(){return <><PageIntro number="06" label="PRIVACY" title={<>Respect for<br/><em>your information.</em></>} lead="We aim to collect only what is needed to respond to enquiries and provide updates. This notice describes the current intended handling of information on this early-stage website."/><section className="content-band"><div className="wrap two-col"><Kicker>INFORMATION YOU SUBMIT</Kicker><div><h2>Clear purpose.<br/><span>Limited collection.</span></h2><p>If you use the contact form, your name, email address, topic and message are sent to the website's email service so SUNTRAYA can respond. If you subscribe to the newsletter, your email address is sent to the mailing-list service. These services will only be enabled after the backend is configured.</p><h3>Analytics and cookies</h3><p>No visitor analytics or advertising trackers are intentionally included in this release. The site may use essential technical storage or browser features required for navigation. External font files may be requested from Google Fonts.</p><h3>Retention and requests</h3><p>Submitted enquiries and newsletter details may be retained by the configured service provider according to its settings. A contact address and a more detailed retention/deletion process will be added before the forms are promoted publicly.</p><h3>Changes</h3><p>This notice will be updated as the company and its services develop. Do not submit confidential, financial or sensitive personal information through this website.</p></div></div></section></>}
+function NotFound(){return <PageIntro number="404" label="NOT FOUND" title={<>This page is<br/><em>still a possibility.</em></>} lead="The page you are looking for does not exist or may have moved."/>}
+function ScrollTop(){const {pathname}=useLocation();useEffect(()=>{window.scrollTo(0,0)},[pathname]);return null}
+function App(){return <BrowserRouter basename="/suntraya-technologies"><ScrollTop/><div id="top"><Header/><main><Routes><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/services" element={<Services/>}/>{disciplines.map(d=><Route key={d.slug} path={'/services/'+d.slug} element={<DisciplinePage slug={d.slug}/>}/>)}<Route path="/research" element={<Research/>}/><Route path="/careers" element={<Careers/>}/><Route path="/contact" element={<Contact/>}/><Route path="/privacy" element={<Privacy/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></div></BrowserRouter>}
 export default App
