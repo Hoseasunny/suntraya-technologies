@@ -2,38 +2,59 @@
 
 **Building Intelligence. Creating Possibilities.**
 
-The official corporate website for SUNTRAYA TECHNOLOGIES — an emerging technology company focused on software engineering, artificial intelligence, cybersecurity, data science, automation and digital solutions.
+The public website for SUNTRAYA TECHNOLOGIES, an emerging technology company exploring software engineering, artificial intelligence, cybersecurity, data science, automation and digital solutions.
 
-## Tech stack
+## Stack
 
-- React
-- TypeScript
-- Vite
-- Custom responsive CSS
+- React 18 + TypeScript + Vite
+- React Router for multi-page navigation
+- Markdown/structured content approach (content currently maintained in typed source data)
+- GitHub Pages for static hosting
+- Cloudflare Workers + Resend for contact and newsletter API
+- Manrope headings and Inter body typography
 
-## Getting started
+## Local development
 
 ```bash
 npm install
 npm run dev
-```
-
-Create a production build:
-
-```bash
 npm run build
 npm run preview
 ```
 
-## Project status
+## Deployment
 
-Initial website foundation. Company descriptions and service areas are intentionally presented as capabilities and areas of focus, not as claims of launched products, certifications, offices or client engagements.
+GitHub Pages serves the static site at `https://hoseasunny.github.io/suntraya-technologies/`. The Pages workflow builds the Vite application and deploys `dist/`.
 
-## Brand direction
+The frontend reads `VITE_API_BASE_URL` at build time. Set this as a GitHub Actions repository variable to the deployed Worker URL (for example, `https://suntraya-site-api.<account>.workers.dev`). Until this variable and the Worker secrets are configured, contact and newsletter forms clearly report that the service is not connected.
 
-- Cobalt blue: `#0B4FD9`
-- Sunrise orange: `#FF8C00`
-- Deep navy: `#0A1F44`
-- Sky blue: `#66B2FF`
+## Serverless API
 
-The logo in this first website iteration is a custom vector-style interpretation of the approved S/sunrise concept. Replace it with the final, rights-cleared master SVG when available.
+The Worker is in `worker/`. Deploy it separately with Cloudflare Wrangler:
+
+```bash
+cd worker
+npm install -g wrangler
+wrangler deploy
+wrangler secret put RESEND_API_KEY
+wrangler secret put CONTACT_TO
+wrangler secret put CONTACT_FROM
+wrangler secret put NEWSLETTER_AUDIENCE_ID
+```
+
+Set `ALLOWED_ORIGINS` in `worker/wrangler.toml` to the exact deployed website origin(s), comma-separated. The Resend sender domain must be verified before email delivery works. Create a Resend audience and use its ID for newsletter contacts. Keep API keys in Worker secrets; never place them in frontend code or Git.
+
+## Security and privacy notes
+
+- API accepts only POST JSON from explicitly allowed origins.
+- Contact fields are length- and format-validated; a hidden honeypot catches basic bot submissions.
+- API responses disable caching and avoid reflecting submitted personal data.
+- Do not add analytics until a privacy notice, retention policy and consent approach are ready.
+- Before public launch, add an appropriate privacy notice and verify the email sender/domain configuration.
+- CORS is not authentication or a complete anti-abuse system. Add Cloudflare rate limiting/Turnstile before promoting public forms at scale.
+
+## Content and claims
+
+SUNTRAYA is described as an emerging company. Service disciplines are areas of focus and exploration, not claims of an existing commercial delivery record. No clients, offices, certifications, products, awards or active vacancies are claimed.
+
+The SVG mark is a provisional interpretation of the S/sunrise concept. Replace it with the final, rights-cleared master artwork when available.
