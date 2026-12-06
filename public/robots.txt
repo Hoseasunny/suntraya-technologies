@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hoseasunny.github.io/suntraya-technologies/sitemap.xml
