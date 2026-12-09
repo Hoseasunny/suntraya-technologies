@@ -64,3 +64,4 @@ The SVG mark is a provisional interpretation of the S/sunrise concept. Replace i
 ## Architecture
 
 The current platform architecture baseline is documented in [docs/architecture/PLATFORM_ARCHITECTURE.md](docs/architecture/PLATFORM_ARCHITECTURE.md). It covers the company's software development, data solutions, and cybersecurity pillars; the shared SaaS foundation; hosting decisions; data and security boundaries; and phased delivery. Treat it as a proposed baseline and update it through reviewed documentation changes as implementation decisions are validated.
+The proposed database entities, relationships, tenant-isolation rules, RLS policy matrix, API conventions, and acceptance tests are specified in [docs/architecture/DATA_MODEL_AND_ACCESS_CONTROL.md](docs/architecture/DATA_MODEL_AND_ACCESS_CONTROL.md).
