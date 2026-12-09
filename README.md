@@ -60,3 +60,7 @@ Set `ALLOWED_ORIGINS` in `worker/wrangler.toml` to the exact deployed website or
 SUNTRAYA is described as an emerging company. Service disciplines are areas of focus and exploration, not claims of an existing commercial delivery record. No clients, offices, certifications, products, awards or active vacancies are claimed.
 
 The SVG mark is a provisional interpretation of the S/sunrise concept. Replace it with the final, rights-cleared master artwork when available.
+
+## Architecture
+
+The current platform architecture baseline is documented in [docs/architecture/PLATFORM_ARCHITECTURE.md](docs/architecture/PLATFORM_ARCHITECTURE.md). It covers the company's software development, data solutions, and cybersecurity pillars; the shared SaaS foundation; hosting decisions; data and security boundaries; and phased delivery. Treat it as a proposed baseline and update it through reviewed documentation changes as implementation decisions are validated.
