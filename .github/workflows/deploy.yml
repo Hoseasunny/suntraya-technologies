@@ -28,6 +28,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Test contact API validation
+        run: npm run test:worker
       - name: Check dependency security
         run: npm audit --audit-level=moderate
       - name: Build website
