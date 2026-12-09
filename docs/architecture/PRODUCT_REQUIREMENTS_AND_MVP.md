@@ -335,3 +335,10 @@ Do not optimise vanity metrics at the expense of customer outcomes, safety, or s
 7. Complete production readiness before accepting customers who depend on the service.
 
 **Working rule:** deliver one complete, testable vertical slice at a time. Keep the first release narrow enough to finish, secure enough to trust, and useful enough to validate with real customers.
+
+
+## Website enquiry intake (implemented)
+
+The public contact form collects a name, optional organisation, reply email, service area, indicative budget, desired timeline, and a short project brief. The Cloudflare Worker validates bounded lengths and enumerated values before sending a plain-text notification through Resend. The hidden honeypot remains in place. The form must not invite passwords, access tokens, or sensitive personal information. Configure Worker secrets and exact allowed website origins before treating delivery as live.
+
+Run the Worker validation suite from the repository root with `npm run test:worker`.
