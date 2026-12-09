@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { ArrowDownRight, ArrowUpRight, Atom, BrainCircuit, Check, Code2, Database, Globe2, Menu, Network, Search, ShieldCheck, Sparkles, X } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Atom, Check, Code2, Database, Menu, Search, ShieldCheck, Sparkles, X } from 'lucide-react'
 
 const disciplines = [
   {
