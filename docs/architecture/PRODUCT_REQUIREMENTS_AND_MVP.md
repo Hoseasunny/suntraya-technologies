@@ -342,3 +342,8 @@ Do not optimise vanity metrics at the expense of customer outcomes, safety, or s
 The public contact form collects a name, optional organisation, reply email, service area, indicative budget, desired timeline, and a short project brief. The Cloudflare Worker validates bounded lengths and enumerated values before sending a plain-text notification through Resend. The hidden honeypot remains in place. The form must not invite passwords, access tokens, or sensitive personal information. Configure Worker secrets and exact allowed website origins before treating delivery as live.
 
 Run the Worker validation suite from the repository root with `npm run test:worker`.
+
+
+## Public website service presentation (implemented)
+
+The company website now presents three primary service pillars with dedicated pages: software development, data solutions, and cybersecurity. The pages describe practical deliverables rather than presenting six broad research disciplines as if they were the company's commercial offer. Security testing is limited to explicitly authorised and scoped work. Each engagement must have its scope, delivery capacity, timeline, and responsibilities agreed before work begins.

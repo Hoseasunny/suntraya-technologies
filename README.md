@@ -2,7 +2,7 @@
 
 **Building Intelligence. Creating Possibilities.**
 
-The public website for SUNTRAYA TECHNOLOGIES, an emerging technology company exploring software engineering, artificial intelligence, cybersecurity, data science, automation and digital solutions.
+The public website for SUNTRAYA TECHNOLOGIES, an emerging technology company offering software development, data solutions and cybersecurity services.
 
 ## Stack
 
@@ -12,6 +12,16 @@ The public website for SUNTRAYA TECHNOLOGIES, an emerging technology company exp
 - GitHub Pages for static hosting
 - Cloudflare Workers + Resend for contact and newsletter API
 - Manrope headings and Inter body typography
+
+## Service areas
+
+The public website presents three service pillars with dedicated pages:
+
+- **Software development:** business websites, custom web applications, SaaS MVPs, APIs, integrations and workflow automation.
+- **Data solutions:** data preparation, analytics dashboards, business intelligence, data pipelines, reporting and data science prototypes.
+- **Cybersecurity:** authorised application and website security reviews, vulnerability assessment, remediation guidance and secure development practices.
+
+Each project is scoped against current delivery capacity, agreed deliverables and timeline. Security testing requires explicit authorisation and a defined scope.
 
 ## Local development
 
