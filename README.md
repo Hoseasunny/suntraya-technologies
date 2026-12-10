@@ -8,7 +8,7 @@ The public website for SUNTRAYA TECHNOLOGIES, an emerging technology company off
 
 - React 18 + TypeScript + Vite
 - React Router for multi-page navigation
-- Markdown/structured content approach (content currently maintained in typed source data)
+- Markdown-powered editorial content loaded at build time from `content/insights/`
 - GitHub Pages for static hosting
 - Cloudflare Workers + Resend for contact and newsletter API
 - Manrope headings and Inter body typography
@@ -36,13 +36,13 @@ npm run preview
 
 GitHub Pages serves the static site at `https://hoseasunny.github.io/suntraya-technologies/`. The Pages workflow builds the Vite application and deploys `dist/`.
 
-Page copy and structured service content are maintained with the application source and Markdown project documentation; longer research notes and future articles belong in `content/` as Markdown.
+Published Research & Insights articles are maintained as Markdown files in `content/insights/` with frontmatter. They are rendered into searchable article pages at build time. See [content/README.md](content/README.md) for the publishing format.
 
 The frontend reads `VITE_API_BASE_URL` at build time. Set this as a GitHub Actions repository variable to the deployed Worker URL (for example, `https://suntraya-site-api.<account>.workers.dev`). Until this variable and the Worker secrets are configured, contact and newsletter forms clearly report that the service is not connected.
 
 ## Serverless API
 
-The Worker is in `worker/`. Deploy it separately with Cloudflare Wrangler:
+The Worker is in `worker/`. A manual GitHub Actions deployment workflow is available under Actions → Deploy SUNTRAYA contact API. Before running it, configure these repository Actions secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`, and `NEWSLETTER_AUDIENCE_ID`. The workflow deploys the Worker and configures the Resend secrets. Alternatively, deploy it manually with Cloudflare Wrangler:
 
 ```bash
 cd worker
@@ -54,7 +54,7 @@ wrangler secret put CONTACT_FROM
 wrangler secret put NEWSLETTER_AUDIENCE_ID
 ```
 
-Set `ALLOWED_ORIGINS` in `worker/wrangler.toml` to the exact deployed website origin(s), comma-separated. The Resend sender domain must be verified before email delivery works. Create a Resend audience and use its ID for newsletter contacts. Keep API keys in Worker secrets; never place them in frontend code or Git.
+Set `ALLOWED_ORIGINS` in `worker/wrangler.toml` to the exact deployed website origin(s), comma-separated. The Resend sender domain must be verified before email delivery works. Create a Resend audience and use its ID for newsletter contacts. Keep API keys in Worker secrets; never place them in frontend code or Git. After the Worker deploys, set the GitHub Actions repository variable `VITE_API_BASE_URL` to its `workers.dev` URL and rerun the Pages workflow so the frontend connects to the API. The forms are not operational until this variable and all Worker secrets are configured.
 
 ## Security and privacy notes
 
