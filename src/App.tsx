@@ -65,6 +65,7 @@ const pages = [
   {title:'Contact',path:'/contact',description:'Start a conversation with SUNTRAYA.'},
   {title:'Privacy',path:'/privacy',description:'How the website handles information.'},
   ...disciplines.map(d=>({title:d.title,path:'/services/'+d.slug,description:d.intro})),
+  ...insights.map(item=>({title:item.title,path:'/research/'+item.slug,description:item.description})),
 ]
 function Mark({small=false}:{small?:boolean}) { return <svg className={small?'mark small':'mark'} viewBox="0 0 100 100" role="img" aria-label="SUNTRAYA sunrise S symbol"><path d="M70 27C60 12 34 13 22 27 8 44 20 54 42 57s34 10 27 24-30 15-46 4" fill="none" stroke="#0b4fd9" strokeWidth="13" strokeLinecap="round"/><path d="M19 75c16 4 38-3 51-17M47 20a21 21 0 0 1 34 10" fill="none" stroke="#ff8c00" strokeWidth="5.5" strokeLinecap="round"/><path d="m64 10 1-8m11 11 6-8m-29 8-6-7m38 16 9-3" stroke="#ff8c00" strokeWidth="3" strokeLinecap="round"/></svg> }
 function Header() {
