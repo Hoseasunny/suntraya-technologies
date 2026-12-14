@@ -1,7 +1,7 @@
-import { useMemo, useRef, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { ContactShadows, Environment, Lightformer, Float, RoundedBox } from '@react-three/drei'
+import { ContactShadows, Environment, Lightformer, Float, Edges } from '@react-three/drei'
 import * as THREE from 'three'
 
 function CrystalCore({ reducedMotion }: { reducedMotion: boolean }) {
@@ -22,9 +22,11 @@ function CrystalCore({ reducedMotion }: { reducedMotion: boolean }) {
   })
   return <group ref={group} onPointerOver={() => setHovered(true)} onPointerOut={() => setHovered(false)}>
     <Float speed={reducedMotion ? 0 : 0.8} rotationIntensity={0.025} floatIntensity={0.16}>
-      <RoundedBox args={[2.55, 2.9, 1.35]} radius={0.18} smoothness={8}>
+      <mesh scale={[1.08, 1.34, 0.82]}>
+        <dodecahedronGeometry args={[1.42, 0]}/>
         <meshPhysicalMaterial {...glass} transmission={hovered ? 0.9 : 0.96}/>
-      </RoundedBox>
+        <Edges scale={1.006} threshold={12} color="#b8eaff" transparent opacity={0.58}/>
+      </mesh>
       <mesh position={[0, 0, 0.69]} scale={0.88} ref={inner}>
         <octahedronGeometry args={[0.9, 1]}/>
         <meshPhysicalMaterial color="#e6f7ff" emissive="#1c8bc7" emissiveIntensity={0.34} metalness={0.18} roughness={0.16} clearcoat={1}/>
@@ -70,7 +72,7 @@ class SceneBoundary extends React.Component<{children:ReactNode},{failed:boolean
 export default function Hero3DScene(){
   const [reducedMotion]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   return <div className="hero-3d-stage" role="img" aria-label="A real-time three-dimensional translucent glass core representing connected software and data systems">
-    <SceneBoundary><Canvas dpr={[1,1.35]} camera={{position:[0,0,8.6],fov:34}} gl={{alpha:true,antialias:true,powerPreference:'high-performance'}} fallback={<div className="hero-scene-fallback"><div className="fallback-crystal"/><span>SOFTWARE × DATA</span></div>}><Scene reducedMotion={reducedMotion}/></Canvas></SceneBoundary>
+    <SceneBoundary><Canvas frameloop={reducedMotion ? "demand" : "always"} dpr={[1,1.35]} camera={{position:[0,0,8.6],fov:34}} gl={{alpha:true,antialias:true,powerPreference:'high-performance'}} fallback={<div className="hero-scene-fallback"><div className="fallback-crystal"/><span>SOFTWARE × DATA</span></div>}><Scene reducedMotion={reducedMotion}/></Canvas></SceneBoundary>
     <div className="scene-annotation annotation-left"><b>01</b><span>SOFTWARE<br/>SYSTEMS</span></div><div className="scene-annotation annotation-right"><b>02</b><span>DATA<br/>INTELLIGENCE</span></div>
   </div>
 }
