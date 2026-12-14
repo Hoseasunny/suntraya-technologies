@@ -1,0 +1,33 @@
+name: Validate clean-slate website
+on:
+  push:
+    branches: [rebuild/suntraya-clean-slate]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: website-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Audit dependencies
+        run: npm audit --audit-level=moderate
+      - name: Test retained contact Worker
+        run: npm run test:worker
+      - name: Build static website
+        run: npm run build
+        env:
+          PUBLIC_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+      - name: Verify generated routes and content
+        run: npm run test:site
