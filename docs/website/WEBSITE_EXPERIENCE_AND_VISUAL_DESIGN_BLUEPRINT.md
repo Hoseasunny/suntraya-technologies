@@ -1,12 +1,12 @@
 # SUNTRAYA Website Experience & Visual Design Blueprint
 
-**Status:** Proposed design specification for review  
+**Status:** Partially superseded — content and experience strategy retained; visual direction replaced by the 3D glassmorphism research  
 **Date:** 14 December 2026  
 **Governing strategy:** [WEBSITE_RESEARCH_AND_STRATEGY.md](./WEBSITE_RESEARCH_AND_STRATEGY.md)  
 **Implementation baseline:** [WEBSITE_IMPLEMENTATION_STATUS.md](./WEBSITE_IMPLEMENTATION_STATUS.md)  
 **Scope:** Public company website only
 
-This document translates the approved company strategy into a concrete experience, content, visual and interaction specification. It is the design contract for the next implementation pass. It does not authorise a change to the current service scope, a framework migration, a production deployment or a merge.
+This document translates the approved company strategy into a concrete experience, content, visual and interaction specification. Its customer journeys, content rules, page purposes, information architecture and commercial requirements remain useful. Its editorial/Swiss-inspired visual direction is no longer current and must not be used as the visual implementation target. The replacement visual and technical direction is documented in [3D_GLASSMORPHISM_IMPLEMENTATION_RESEARCH.md](./3D_GLASSMORPHISM_IMPLEMENTATION_RESEARCH.md).
 
 ---
 
