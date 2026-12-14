@@ -140,3 +140,5 @@
 :root[data-theme="dark"] .related-links a{border-color:#30425A;color:#F3F6FA}
 :root[data-theme="dark"] .honesty-note{color:#B9C5D5!important}
 @media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
+
+:root[data-theme="dark"] .nav{background:#14243D;border-color:#30425A}
