@@ -2,7 +2,7 @@
 
 **Building Intelligence. Creating Possibilities.**
 
-The public website for SUNTRAYA TECHNOLOGIES, an emerging technology company offering software development, data solutions and cybersecurity services.
+The public website for SUNTRAYA TECHNOLOGIES, an emerging software and data solutions company.
 
 ## Stack
 
@@ -10,10 +10,10 @@ The public website for SUNTRAYA TECHNOLOGIES, an emerging technology company off
 - React Router for multi-page navigation
 - Markdown-powered editorial content loaded at build time from `content/insights/`
 - GitHub Pages for static hosting
-- Cloudflare Workers + Resend for contact and newsletter API
+- Cloudflare Workers + Resend for the project enquiry API
 - Manrope headings and Inter body typography
 
-## Service areas
+## Current website scope
 
 The public website presents two primary service divisions with dedicated pages:
 
@@ -38,11 +38,11 @@ GitHub Pages serves the static site at `https://hoseasunny.github.io/suntraya-te
 
 Published Insights articles are maintained as Markdown files in `content/insights/` with frontmatter. They are rendered into searchable article pages at build time. See [content/README.md](content/README.md) for the publishing format.
 
-The frontend reads `VITE_API_BASE_URL` at build time. Set this as a GitHub Actions repository variable to the deployed Worker URL (for example, `https://suntraya-site-api.<account>.workers.dev`). Until this variable and the Worker secrets are configured, contact and newsletter forms clearly report that the service is not connected.
+The frontend reads `VITE_API_BASE_URL` at build time. Set this as a GitHub Actions repository variable to the deployed Worker URL (for example, `https://suntraya-site-api.<account>.workers.dev`). Until this variable and the Worker secrets are configured, contact and  forms clearly report that the service is not connected.
 
 ## Serverless API
 
-The Worker is in `worker/`. A manual GitHub Actions deployment workflow is available under Actions → Deploy SUNTRAYA contact API. Before running it, configure these repository Actions secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`, and `NEWSLETTER_AUDIENCE_ID`. The workflow deploys the Worker and configures the Resend secrets. Alternatively, deploy it manually with Cloudflare Wrangler:
+The Worker is in `worker/`. A manual GitHub Actions deployment workflow is available under Actions → Deploy SUNTRAYA contact API. Before running it, configure these repository Actions secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`, and . The workflow deploys the Worker and configures the Resend secrets. Alternatively, deploy it manually with Cloudflare Wrangler:
 
 ```bash
 cd worker
@@ -54,7 +54,7 @@ wrangler secret put CONTACT_FROM
 wrangler secret put NEWSLETTER_AUDIENCE_ID
 ```
 
-Set `ALLOWED_ORIGINS` in `worker/wrangler.toml` to the exact deployed website origin(s), comma-separated. The Resend sender domain must be verified before email delivery works. Create a Resend audience and use its ID for newsletter contacts. Keep API keys in Worker secrets; never place them in frontend code or Git. After the Worker deploys, set the GitHub Actions repository variable `VITE_API_BASE_URL` to its `workers.dev` URL and rerun the Pages workflow so the frontend connects to the API. The forms are not operational until this variable and all Worker secrets are configured.
+Set `ALLOWED_ORIGINS` in `worker/wrangler.toml` to the exact deployed website origin(s), comma-separated. The Resend sender domain must be verified before email delivery works. Keep API keys in Worker secrets; never place them in frontend code or Git. After the Worker deploys, set the GitHub Actions repository variable `VITE_API_BASE_URL` to its `workers.dev` URL and rerun the Pages workflow so the frontend connects to the API. The forms are not operational until this variable and all Worker secrets are configured.
 
 ## Security and privacy notes
 
