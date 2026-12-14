@@ -15,13 +15,13 @@ The public website for SUNTRAYA TECHNOLOGIES, an emerging technology company off
 
 ## Service areas
 
-The public website presents three service pillars with dedicated pages:
+The public website presents two primary service divisions with dedicated pages:
 
 - **Software development:** business websites, custom web applications, SaaS MVPs, APIs, integrations and workflow automation.
 - **Data solutions:** data preparation, analytics dashboards, business intelligence, data pipelines, reporting and data science prototypes.
-- **Cybersecurity:** authorised application and website security reviews, vulnerability assessment, remediation guidance and secure development practices.
+Cybersecurity products and related capabilities remain a future business direction and are not presented as a current primary website service.
 
-Each project is scoped against current delivery capacity, agreed deliverables and timeline. Security testing requires explicit authorisation and a defined scope.
+Each project is scoped against current delivery capacity, agreed deliverables and timeline. Future SaaS planning is documented separately and is not part of the current website launch.
 
 ## Local development
 
@@ -36,7 +36,7 @@ npm run preview
 
 GitHub Pages serves the static site at `https://hoseasunny.github.io/suntraya-technologies/`. The Pages workflow builds the Vite application and deploys `dist/`.
 
-Published Research & Insights articles are maintained as Markdown files in `content/insights/` with frontmatter. They are rendered into searchable article pages at build time. See [content/README.md](content/README.md) for the publishing format.
+Published Insights articles are maintained as Markdown files in `content/insights/` with frontmatter. They are rendered into searchable article pages at build time. See [content/README.md](content/README.md) for the publishing format.
 
 The frontend reads `VITE_API_BASE_URL` at build time. Set this as a GitHub Actions repository variable to the deployed Worker URL (for example, `https://suntraya-site-api.<account>.workers.dev`). Until this variable and the Worker secrets are configured, contact and newsletter forms clearly report that the service is not connected.
 
@@ -73,6 +73,6 @@ The SVG mark is a provisional interpretation of the S/sunrise concept. Replace i
 
 ## Architecture
 
-The current platform architecture baseline is documented in [docs/architecture/PLATFORM_ARCHITECTURE.md](docs/architecture/PLATFORM_ARCHITECTURE.md). It covers the company's software development, data solutions, and cybersecurity pillars; the shared SaaS foundation; hosting decisions; data and security boundaries; and phased delivery. Treat it as a proposed baseline and update it through reviewed documentation changes as implementation decisions are validated.
+The broader proposed platform architecture baseline is documented in [docs/architecture/PLATFORM_ARCHITECTURE.md](docs/architecture/PLATFORM_ARCHITECTURE.md). It covers the company's software development, data solutions, and cybersecurity pillars; the shared SaaS foundation; hosting decisions; data and security boundaries; and phased delivery. Treat it as a proposed baseline and update it through reviewed documentation changes as implementation decisions are validated.
 The proposed database entities, relationships, tenant-isolation rules, RLS policy matrix, API conventions, and acceptance tests are specified in [docs/architecture/DATA_MODEL_AND_ACCESS_CONTROL.md](docs/architecture/DATA_MODEL_AND_ACCESS_CONTROL.md).
 The product scope, initial service workflows, CENTRAL and SCAN MVP requirements, exclusions, acceptance criteria, and release gates are in [docs/architecture/PRODUCT_REQUIREMENTS_AND_MVP.md](docs/architecture/PRODUCT_REQUIREMENTS_AND_MVP.md).
