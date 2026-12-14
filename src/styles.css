@@ -105,3 +105,5 @@
 .legal-copy h3{margin-top:30px;color:var(--navy);font:700 18px Manrope,sans-serif}
 .contact-form>small a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.work-page{gap:24px;padding-bottom:60px}.work-detail{padding:14px}.work-detail .work-visual{height:175px}.work-detail-copy{grid-template-columns:1fr;gap:18px}}
+
+.btn.primary{background:var(--blue);color:#fff}.btn.primary:hover{background:#8E360A}
