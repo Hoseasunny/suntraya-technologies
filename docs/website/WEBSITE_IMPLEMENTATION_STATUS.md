@@ -18,7 +18,11 @@ This document tracks implementation and release evidence. The research and strat
 - Persistent light/dark theme toggle added.
 - Keyboard skip link, visible focus treatment, Escape-to-close menu/search behaviour and expanded-state labels added.
 - Responsive navigation and global page search retained.
-- Homepage, About, Services, Work, Insights, Contact, Privacy, Terms and not-found routes implemented.\n- Homepage experience redesigned around an editorial engineering direction: navy animated systems hero, custom software and data visualisations, distinct service compositions, four-stage delivery process and project showcases.\n- Custom MAQTS and MamaCare visuals added while preserving accurate personal/collaborative project labels.\n- Homepage motion uses lightweight CSS/SVG, with a static reduced-motion fallback; responsive rules cover small mobile through wide desktop.\n- New homepage is isolated in `src/HomePage.tsx` and `src/HomePage.css`; the previous homepage implementation was removed from `src/App.tsx`.
+- Homepage, About, Services, Work, Insights, Contact, Privacy, Terms and not-found routes implemented.
+- Homepage experience redesigned around an editorial engineering direction: navy animated systems hero, custom software and data visualisations, distinct service compositions, four-stage delivery process and project showcases.
+- Custom MAQTS and MamaCare visuals added while preserving accurate personal/collaborative project labels.
+- Homepage motion uses lightweight CSS/SVG, with a static reduced-motion fallback; responsive rules cover small mobile through wide desktop.
+- New homepage is isolated in `src/HomePage.tsx` and `src/HomePage.css`; the previous homepage implementation was removed from `src/App.tsx`.
 - Focused service pages added for Web Development and Data Analytics.
 - Selected personal and collaborative work labelled honestly rather than presented as client engagements.
 - Page titles, descriptions, canonical URLs, social metadata, Organization/WebSite structured data, sitemap and robots rules aligned.
@@ -29,10 +33,10 @@ This document tracks implementation and release evidence. The research and strat
 
 ## Validation evidence
 
-The latest GitHub Actions run for the redesigned homepage completed successfully on commit `2c9ddf5f07bc3d018a489175296d9430e8f15381`: [run 49332361590](https://github.com/Hoseasunny/suntraya-technologies/actions/runs/49332361590). The earlier baseline run is retained in the PR history.
+The latest GitHub Actions run for the redesigned homepage completed successfully on commit `901be4b9670b2bf86939b6bf652442d55b0490bf`: [run 49332617071](https://github.com/Hoseasunny/suntraya-technologies/actions/runs/49332617071). The earlier baseline run is retained in the PR history.
 
 - Worker/API tests: **13 passed**, including request-size enforcement, content-type validation and email-provider network failure handling.
-- Dependency audit: passed.
+- Dependency audit: passed with **0 vulnerabilities**.
 - TypeScript and Vite production build: passed.
 - Pages artifact upload: passed.
 - Deployment: correctly skipped for a pull-request event.
