@@ -26,7 +26,7 @@ The site must not look or behave like a personal developer portfolio, a generic 
 - **Later phase:** Explore and build SUNTRAYA-owned SaaS products after the company website and service business are established. Do not let SaaS planning delay the website.
 - **Existing implementation foundation:** React 18, TypeScript, Vite, React Router, GitHub Pages, Markdown content, and the existing serverless contact API direction. Preserve the working stack unless measured evidence justifies a change.
 - **Typography:** Manrope for headings and Inter for body text.
-- **Visual character:** Editorial/Swiss-inspired structure, strong hierarchy, controlled whitespace, asymmetric layouts where useful, restrained motion, and a balanced light/dark experience.
+- **Visual character (updated 14 December 2026):** Dark, immersive, futuristic 3D glassmorphism with dimensional hero visuals, translucent glass surfaces, layered navy environments, controlled orange brand lighting and electric-blue/cyan supporting accents. This supersedes the earlier editorial/Swiss-inspired direction. See [3D_GLASSMORPHISM_IMPLEMENTATION_RESEARCH.md](./3D_GLASSMORPHISM_IMPLEMENTATION_RESEARCH.md) for the technical and visual implementation plan.
 - **Brand colours:** Deep orange, navy blue and white. These are the brand colours; do not substitute cobalt blue or green as primary brand colours.
 
 ### 1.2 What success means
