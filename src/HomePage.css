@@ -305,3 +305,21 @@
   .process-stages{grid-template-columns:1fr}
   .work-art-top,.work-art-bottom{font-size:6px}
 }
+
+
+@keyframes cube-float{
+  0%,100%{transform:translate(-50%,-50%) translateY(0) rotateX(-24deg) rotateY(36deg)}
+  50%{transform:translate(-50%,-50%) translateY(-13px) rotateX(-19deg) rotateY(48deg)}
+}
+@keyframes scene-orbit-a{
+  0%{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-28deg)}
+  100%{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(332deg)}
+}
+@keyframes scene-orbit-b{
+  0%{transform:translate(-50%,-50%) rotateX(69deg) rotateZ(38deg)}
+  100%{transform:translate(-50%,-50%) rotateX(69deg) rotateZ(-322deg)}
+}
+@keyframes scene-orbit-c{
+  0%{transform:translate(-50%,-50%) rotateY(65deg) rotateZ(-25deg)}
+  100%{transform:translate(-50%,-50%) rotateY(65deg) rotateZ(335deg)}
+}
