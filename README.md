@@ -11,6 +11,8 @@ The website presents two primary service divisions:
 - **Software development:** business websites, custom web applications, business software, APIs, integrations, workflow automation and carefully scoped MVP work.
 - **Data solutions:** data preparation, analytics, reporting, business intelligence dashboards, data pipelines, database design and data-science prototypes.
 
+Focused service pages cover [web development](/services/web-development) and [data analytics](/services/data-analytics).
+
 Cybersecurity products and other SUNTRAYA-owned SaaS products are future business directions. They are not part of the current website launch or presented as current public service divisions.
 
 All engagements are scoped against actual delivery capacity, agreed deliverables and timelines. Demonstration work is labelled honestly; no client outcomes or credentials are invented.
