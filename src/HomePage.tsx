@@ -36,7 +36,7 @@ const stages = [
 
 function SystemVisual() {
   return (
-    <div className="system-visual" aria-label="Illustration showing software, connected data and useful business outcomes">
+    <div className="system-visual" role="img" aria-label="Illustration showing software, connected data and useful business outcomes">
       <div className="system-visual-top"><span><i /> SYSTEMS IN MOTION</span><span>ST / 001</span></div>
       <div className="system-canvas">
         <svg className="system-lines" viewBox="0 0 600 440" fill="none" aria-hidden="true">
