@@ -159,3 +159,5 @@
 :root[data-theme="dark"] .all-link a,:root[data-theme="dark"] .circle-link,:root[data-theme="dark"] .card-top,:root[data-theme="dark"] .card-bottom svg,:root[data-theme="dark"] .work-item>a,:root[data-theme="dark"] .work-detail-copy a,:root[data-theme="dark"] .insight-card-top,:root[data-theme="dark"] .insight-card-foot a,:root[data-theme="dark"] .back-link,:root[data-theme="dark"] .related-links svg,:root[data-theme="dark"] .form-status,:root[data-theme="dark"] .contact-form>small a{color:#E87524}
 :root[data-theme="dark"] .circle-link{border-color:#52627A}
 :root[data-theme="dark"] .circle-link:hover{background:#B84A0E;color:#fff}
+
+:root[data-theme="dark"] .principles span,:root[data-theme="dark"] .hero-note span,:root[data-theme="dark"] .value-list span,:root[data-theme="dark"] .process-grid span,:root[data-theme="dark"] .service-outcome-grid li svg,:root[data-theme="dark"] .discipline-detail li svg,:root[data-theme="dark"] .theme-row svg,:root[data-theme="dark"] .status-line i{color:#E87524}
