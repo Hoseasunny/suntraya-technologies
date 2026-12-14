@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3, Boxes, Code2, Database, Layers3, Workflow } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Boxes, Code2, Database, Workflow } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import './HomePage.css'
 
