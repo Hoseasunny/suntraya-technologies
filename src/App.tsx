@@ -52,6 +52,7 @@ const pages = [
   {title:'Insights',path:'/insights',description:'Useful thinking across software engineering and data.'},
   {title:'Contact',path:'/contact',description:'Discuss a software or data project with SUNTRAYA.'},
   {title:'Privacy',path:'/privacy',description:'How the website handles information.'},
+  {title:'Terms',path:'/terms',description:'Terms for using the SUNTRAYA website.'},
   ...disciplines.map(d=>({title:d.title,path:'/services/'+d.slug,description:d.intro})),
   ...insights.map(item=>({title:item.title,path:'/insights/'+item.slug,description:item.description})),
 ]
