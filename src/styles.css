@@ -142,3 +142,20 @@
 @media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
 
 :root[data-theme="dark"] .nav{background:#14243D;border-color:#30425A}
+
+
+/* Readable body copy and dark-theme link contrast */
+.nav{font-size:13px}
+.hero-copy>p,.intro-bottom p,.content-band p,.closing p,.section-head>p,.discipline-card p,.work-item p,.work-detail-copy p,.work-detail-copy li,.insight-card>p,.insight-library-head>p,.service-outcome-grid>div>p,.process-grid p{font-size:15px}
+.discipline-detail li,.service-outcome-grid li{font-size:14px}
+.contact-form label{font-size:13px}
+.contact-form input,.contact-form textarea,.contact-form select{font-size:15px}
+.contact-form>small{font-size:11px}
+.direct-contact p{font-size:14px!important}
+.footer-main>p{font-size:13px}
+.footer-links{font-size:12px}
+:root[data-theme="dark"] .nav-cta{background:#B84A0E;color:#fff}
+:root[data-theme="dark"] .nav-cta:hover{background:#8E360A}
+:root[data-theme="dark"] .all-link a,:root[data-theme="dark"] .circle-link,:root[data-theme="dark"] .card-top,:root[data-theme="dark"] .card-bottom svg,:root[data-theme="dark"] .work-item>a,:root[data-theme="dark"] .work-detail-copy a,:root[data-theme="dark"] .insight-card-top,:root[data-theme="dark"] .insight-card-foot a,:root[data-theme="dark"] .back-link,:root[data-theme="dark"] .related-links svg,:root[data-theme="dark"] .form-status,:root[data-theme="dark"] .contact-form>small a{color:#E87524}
+:root[data-theme="dark"] .circle-link{border-color:#52627A}
+:root[data-theme="dark"] .circle-link:hover{background:#B84A0E;color:#fff}
