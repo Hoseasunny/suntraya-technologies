@@ -1,0 +1,6 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';const base=import.meta.env.BASE_URL;
+---
+<SiteLayout title="Page not found" description="The page you requested could not be found.">
+<section class="page-hero"><div class="shell"><div class="eyebrow">404 / Not found</div><h1>This path doesn't<br/><span class="accent">lead anywhere.</span></h1><p class="lead">The page may have moved or the address may be incorrect.</p><a class="button" href={base}>Return home ↗</a></div></section>
+</SiteLayout>
