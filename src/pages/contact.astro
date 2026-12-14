@@ -20,6 +20,9 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 const form=document.querySelector('#contact-form');
 const status=document.querySelector('#form-status');
 const submit=form?.querySelector('button[type="submit"]');
+const requestedService=new URLSearchParams(window.location.search).get('service');
+const serviceSelect=form?.querySelector('#service');
+if((requestedService==='software'||requestedService==='data')&&serviceSelect)serviceSelect.value=requestedService;
 form?.addEventListener('submit',async(event)=>{
  event.preventDefault();
  if(!form.reportValidity())return;
