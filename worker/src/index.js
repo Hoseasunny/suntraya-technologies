@@ -2,7 +2,6 @@ const corsHeaders=(origin)=>({"Access-Control-Allow-Origin":origin,"Access-Contr
 function json(data,status,origin){return new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store",...corsHeaders(origin)}})}
 function validEmail(value){return typeof value==="string"&&value.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)}
 const services=new Set(["software","data","not-sure"]);
-const budgets=new Set(["not-sure","under-500","500-2000","2000-5000","5000-plus"]);
 const timelines=new Set(["flexible","two-weeks","one-month","one-three-months","three-plus-months"]);
 export default {async fetch(request,env){
 const origin=request.headers.get("Origin")||"",allowed=(env.ALLOWED_ORIGINS||"").split(",").map(x=>x.trim()).filter(Boolean);
@@ -33,8 +32,4 @@ ${message.trim()}`})});
 if(!response.ok)return json({error:"Message delivery is temporarily unavailable."},502,origin);
 return json({ok:true},200,origin);
 }
-if(!validEmail(body?.email)||!env.NEWSLETTER_AUDIENCE_ID)return json({error:"Please provide a valid email address."},400,origin);
-const response=await fetch("https://api.resend.com/audiences/"+encodeURIComponent(env.NEWSLETTER_AUDIENCE_ID)+"/contacts",{method:"POST",headers:{"Authorization":`Bearer ${env.RESEND_API_KEY}`,"Content-Type":"application/json"},body:JSON.stringify({email:body.email,unsubscribed:false})});
-if(!response.ok)return json({error:"Subscription is temporarily unavailable."},502,origin);
-return json({ok:true},200,origin);
 }};
