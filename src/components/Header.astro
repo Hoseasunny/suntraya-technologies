@@ -3,7 +3,7 @@ const base=import.meta.env.BASE_URL; const links=[['Services','services/'],['Wor
 const current=Astro.url.pathname.replace(base,'/');
 ---
 <header class="site-header"><div class="header-inner"><a class="brand" href={base} aria-label="SUNTRAYA Technologies home"><span class="brand-mark">S</span><span class="brand-word">SUNTRAYA<span>TECHNOLOGIES</span></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><i></i><i></i></button><nav id="primary-nav" class="primary-nav" aria-label="Main navigation">{links.map(([label,href])=><a href={base+href} aria-current={current.startsWith('/'+href)?'page':undefined}>{label}</a>)}<a class="nav-contact" href={base+'contact/'}>Discuss a project <span>↗</span></a></nav></div></header>
-<script>
+<script lang="ts">
 const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.primary-nav');
 toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));toggle.setAttribute('aria-label',open?'Open navigation':'Close navigation');nav?.classList.toggle('is-open',!open)});
 nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{toggle?.setAttribute('aria-expanded','false');nav.classList.remove('is-open')}));
