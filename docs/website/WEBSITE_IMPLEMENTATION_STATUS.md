@@ -89,7 +89,11 @@ The first 3D scene uses CSS 3D transforms and semantic DOM rather than adding a 
 
 ### Validation status
 
-- Pull request CI: running; no passing build claim until GitHub Actions completes.
+- Pull request CI: **passed** on commit `71a04106e268280837f409b511b81ea066863933`; [run 49336795491](https://github.com/Hoseasunny/suntraya-technologies/actions/runs/49336795491).
+- Worker/API tests: **13 passed**.
+- Dependency audit: **0 vulnerabilities**.
+- TypeScript and Vite production build: **passed**.
+- Pages artifact upload: **passed**.
 - Visual browser QA: pending.
 - Real-device mobile performance and accessibility checks: pending.
 - No merge or production deployment has been performed.
