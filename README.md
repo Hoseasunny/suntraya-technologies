@@ -76,7 +76,8 @@ The contact form is not production-ready until the Worker is deployed, all secre
 ## Security and privacy notes
 
 - The API accepts only POST JSON from explicitly allowed origins.
-- Contact fields are length- and format-validated; a hidden honeypot catches basic bot submissions.
+- Contact fields are length- and format-validated; request bodies are capped at 12 KB, and a hidden honeypot catches basic bot submissions.
+- Provider network failures are handled with a controlled delivery error rather than an unhandled Worker exception.
 - API responses disable caching and avoid reflecting submitted personal data.
 - Do not add analytics until a privacy notice, retention policy and consent approach are ready.
 - Review the published privacy notice and verify the email sender/domain configuration before promoting the form.
