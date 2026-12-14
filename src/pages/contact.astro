@@ -1,0 +1,44 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout title="Contact" description="Tell SUNTRAYA about your software development or data solutions project." path="/contact/">
+<section class="page-hero"><div class="shell"><div class="eyebrow">Start a conversation</div><h1>Tell us what you're<br/><span class="accent">trying to solve.</span></h1><p class="lead">A useful first brief is simple: what is happening today, what would you like to improve, and what would a good outcome look like?</p></div></section>
+<section class="content-section"><div class="shell content-grid"><div><div class="eyebrow">Project enquiry</div><h2>Let's understand the challenge.</h2><p>Share a little context and choose the service area that seems closest. If you're not sure, select that option and we'll work it out together.</p><p>We use your details only to review and respond to the enquiry. Please don't include passwords, credentials or sensitive personal information.</p></div><div class="form-shell"><form id="contact-form">
+<div class="form-grid">
+<div class="form-field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" minlength="2" maxlength="100" required/></div>
+<div class="form-field"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required/></div>
+<div class="form-field full"><label for="company">Organisation <span class="form-help">(optional)</span></label><input id="company" name="company" autocomplete="organization" maxlength="120"/></div>
+<div class="form-field"><label for="service">What do you need? *</label><select id="service" name="service" required><option value="">Choose a service</option><option value="software">Software development</option><option value="data">Data solutions</option><option value="not-sure">Not sure yet</option></select></div>
+<div class="form-field"><label for="timeline">When are you looking to start?</label><select id="timeline" name="timeline"><option value="flexible">Flexible</option><option value="two-weeks">Within 2 weeks</option><option value="one-month">Within 1 month</option><option value="one-three-months">1–3 months</option><option value="three-plus-months">3+ months</option></select></div>
+<div class="form-field full"><label for="message">Tell us about the project *</label><textarea id="message" name="message" minlength="10" maxlength="4000" required placeholder="What are you trying to achieve? What is difficult today?"></textarea><span class="form-help">At least 10 characters. Avoid sharing confidential information.</span></div>
+<div class="hp-field" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"/></div>
+<div class="form-field full"><button class="button" type="submit">Send project enquiry <span>↗</span></button></div>
+</div>
+<p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+</form></div></div></section>
+<script>
+const form=document.querySelector('#contact-form');
+const status=document.querySelector('#form-status');
+const submit=form?.querySelector('button[type="submit"]');
+const requestedService=new URLSearchParams(window.location.search).get('service');
+const serviceSelect=form?.querySelector('#service');
+if((requestedService==='software'||requestedService==='data')&&serviceSelect)serviceSelect.value=requestedService;
+form?.addEventListener('submit',async(event)=>{
+ event.preventDefault();
+ if(!form.reportValidity())return;
+ const data=new FormData(form);
+ const payload={name:String(data.get('name')||'').trim(),company:String(data.get('company')||'').trim(),email:String(data.get('email')||'').trim(),service:String(data.get('service')||''),timeline:String(data.get('timeline')||'flexible'),message:String(data.get('message')||'').trim(),website:String(data.get('website')||'')};
+ status.hidden=false;status.textContent='Sending your enquiry…';submit.disabled=true;submit.setAttribute('aria-busy','true');
+ try{
+  const base=import.meta.env.PUBLIC_API_BASE_URL;
+  if(!base)throw new Error('The contact service is not configured yet. Please try again later.');
+  const response=await fetch(base.replace(/\/$/,'')+'/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok||!result.ok)throw new Error(result.error||'We could not send your enquiry. Please try again.');
+  status.textContent='Thank you. Your enquiry has been sent successfully. We will review the details and respond using the email address you provided.';
+  status.dataset.state='success';form.reset();
+ }catch(error){status.textContent=error instanceof Error?error.message:'Something went wrong. Please try again.';status.dataset.state='error'}
+ finally{submit.disabled=false;submit.removeAttribute('aria-busy')}
+});
+</script>
+</SiteLayout>
