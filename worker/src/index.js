@@ -31,7 +31,7 @@ export default {async fetch(request,env){
   const contentType=(request.headers.get("Content-Type")||"").split(";")[0].trim().toLowerCase();
   if(contentType!=="application/json")return json({error:"Expected JSON"},415,origin);
   const contentLength=request.headers.get("Content-Length");
-  if(contentLength!==null&&(!/^\\d+$/.test(contentLength)||Number(contentLength)>12000))return json({error:"Request is too large."},413,origin);
+  if(contentLength!==null&&(!/^\d+$/.test(contentLength)||Number(contentLength)>12000))return json({error:"Request is too large."},413,origin);
   let body;
   try{body=await readJsonLimited(request,12000)}catch(error){
     if(error instanceof RangeError)return json({error:"Request is too large."},413,origin);
