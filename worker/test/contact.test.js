@@ -26,9 +26,15 @@ test("rejects the retired cybersecurity service category",async()=>{
   const r=await worker.fetch(request("/contact",{...valid,service:"cybersecurity"}),env);
   assert.equal(r.status,400);
 });
-test("accepts not-sure as a valid service category before provider configuration",async()=>{
-  const r=await worker.fetch(request("/contact",{...valid,service:"not-sure"}),{...env,CONTACT_FROM:""});
-  assert.equal(r.status,503);
+test("accepts not-sure as a valid service category",async()=>{
+  const originalFetch=globalThis.fetch;
+  let payload;
+  globalThis.fetch=async(url,options)=>{payload=JSON.parse(options.body);return new Response(JSON.stringify({id:"email_test"}),{status:200})};
+  try{
+    const r=await worker.fetch(request("/contact",{...valid,service:"not-sure"}),env);
+    assert.equal(r.status,200);
+    assert.match(payload.text,/Not sure yet/);
+  }finally{globalThis.fetch=originalFetch}
 });
 test("rejects oversized organisation names",async()=>{
   const r=await worker.fetch(request("/contact",{...valid,company:"x".repeat(121)}),env);
