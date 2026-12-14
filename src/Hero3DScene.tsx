@@ -8,10 +8,10 @@ function CrystalCore({ reducedMotion }: { reducedMotion: boolean }) {
   const group = useRef<THREE.Group>(null)
   const inner = useRef<THREE.Mesh>(null)
   const [hovered, setHovered] = useState(false)
-  const glass = useMemo(() => new THREE.MeshPhysicalMaterial({
+  const glass = useMemo(() => ({
     color: '#c5edff', metalness: 0.02, roughness: 0.07, transmission: 0.96,
     thickness: 1.3, ior: 1.24, clearcoat: 1, clearcoatRoughness: 0.08,
-    attenuationColor: new THREE.Color('#67c9ff'), attenuationDistance: 2.8,
+    attenuationColor: '#67c9ff', attenuationDistance: 2.8,
   }), [])
   useFrame((state, delta) => {
     if (!group.current || reducedMotion) return
