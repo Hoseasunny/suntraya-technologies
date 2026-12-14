@@ -1,0 +1,1 @@
+import { defineConfig } from 'astro/config'; export default defineConfig({site:'https://hoseasunny.github.io',base:'/suntraya-technologies',trailingSlash:'always',output:'static',build:{format:'directory'}});
