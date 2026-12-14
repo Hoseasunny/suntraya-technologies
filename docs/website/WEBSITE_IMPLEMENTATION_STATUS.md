@@ -100,3 +100,13 @@ The first 3D scene uses CSS 3D transforms and semantic DOM rather than adding a 
 - The current deployed GitHub Pages site remains the previous version until the redesign is reviewed and released.
 
 The next review must inspect the rendered homepage at desktop and mobile sizes, then correct any visual, layout, contrast or motion issues before applying this visual language to other routes.
+
+## Visual rebuild — real-time 3D glass experience
+
+The first CSS-only visual pass did not meet the agreed brief. Screenshot review showed a conventional dark agency page with a decorative CSS cube; a successful build was not sufficient visual acceptance.
+
+**Replacement implementation:** same review PR and branch, with a real Three.js scene through React Three Fiber v8 (React 18 compatible), physically based glass, environment lighting, lazy loading and a static fallback.
+
+**Research applied:** R3F v8 is the compatible renderer for React 18; Three.js MeshPhysicalMaterial provides transmission and thickness; R3F performance guidance informs frame-loop mutation and conservative rendering; W3C reduced-motion guidance informs the stable reduced-motion scene.
+
+**Not yet claimed complete:** latest branch CI, rendered desktop/mobile screenshot review, low/mid-range mobile performance, WebGL fallback and reduced-motion checks. Do not merge or deploy until these are reviewed.

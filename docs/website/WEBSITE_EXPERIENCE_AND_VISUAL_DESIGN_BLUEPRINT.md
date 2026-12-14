@@ -817,3 +817,55 @@ These are reference principles, not templates to copy. Recheck standards and pro
 - Update this blueprint when a material design decision changes; record why.
 - Do not treat a passing build as proof of visual quality.
 - Do not merge or deploy a redesign before the actual responsive site has been reviewed.
+
+---
+
+## 3D glassmorphism experience direction — supersedes the earlier editorial visual treatment
+
+**Decision:** The public website's visual direction is an immersive, futuristic 3D glassmorphism experience. This section supersedes the earlier Editorial engineering art direction where the two conflict. Commercial, accessibility, content-honesty, navigation and responsive requirements remain in force.
+
+### Visual principle
+The site should feel like a physical digital environment: layered depth, translucent architectural forms, convincing light response, dimensional interface objects and deliberate spatial composition. It must not look like a flat dark agency template with a decorative 3D object beside the headline.
+
+### Rendering architecture
+- Use Three.js through React Three Fiber v8, compatible with the existing React 18 application. Do not adopt the React 19-only Fiber v9 line while this project remains on React 18.
+- Keep the renderer isolated in a lazy-loaded component. DOM remains responsible for headings, copy, navigation, links, forms and accessible content.
+- Use physically based glass materials (MeshPhysicalMaterial transmission, thickness, IOR, clearcoat and controlled roughness) with a deliberate environment-light setup. CSS opacity is not an acceptable substitute for the primary glass object.
+- The hero should be a designed composition: architectural glass core, internal geometry/light, restrained orbit structures, reflective surfaces and depth cues.
+- Pointer response must be damped, not twitchy. Do not use scroll-jacking or require pointer interaction to understand the page.
+- Capability visuals may use CSS/SVG dimensional compositions where clearer and cheaper than another WebGL canvas.
+
+### Motion and performance contract
+- Lazy-load the 3D scene so it does not block initial HTML and typography.
+- Use a conservative device-pixel ratio (maximum around 1.35 for the hero), limit geometry and lighting complexity, and avoid expensive post-processing without measured benefit.
+- Avoid fast React state updates in the render loop; animate Three.js refs with frame-loop mutations.
+- Provide a static visual fallback when WebGL is unavailable or the scene fails.
+- Respect prefers-reduced-motion: stable composition without idle rotation or pointer-follow movement.
+- Test low/mid-range Android and desktop. Scroll jank, excessive battery use or a blank hero on unsupported hardware fails acceptance.
+- Do not render multiple independent canvases across the homepage.
+
+### Composition
+- **Hero:** large luminous glass object occupying meaningful first-viewport space; headline and CTA remain prominent.
+- **Software Development:** layered interface/workflow composition with spatial planes.
+- **Data Solutions:** dimensional data structures, chart planes and signal paths; no fake live data or fabricated metrics.
+- **Process:** connected spatial sequence, legible without animation.
+- **Selected work:** large project-specific visual evidence with honest personal/collaborative labels.
+- **Closing CTA:** dimensional lighting and clear conversion action.
+- Glass is a material and hierarchy tool, not a requirement to wrap every text block in a glass card.
+
+### Acceptance gates
+1. Actual Three.js/WebGL rendering and physically based glass, not CSS 3D alone.
+2. Hero is visually dominant on desktop and composed at 320–520px.
+3. Software, data, process and work share a spatial visual language without repetitive card grids.
+4. Content and CTAs remain usable if WebGL is unavailable.
+5. Reduced-motion users receive a stable scene; keyboard and screen-reader users navigate meaningful DOM content.
+6. Scene is lazy-loaded, resolution-capped and reviewed on real devices.
+7. Review includes desktop/mobile screenshots plus successful build/tests. A successful compile alone is not visual acceptance.
+
+### Research basis
+- React Three Fiber v8 pairs with React 18; v9 pairs with React 19.
+- R3F performance guidance recommends on-demand rendering for scenes that can rest, avoiding fast React state updates, reusing geometries/materials and using frame-loop mutations.
+- Three.js MeshPhysicalMaterial exposes transmission and thickness for physically based transparent materials; physical materials cost more per pixel and benefit from environment maps.
+- W3C guidance recommends respecting reduced-motion preferences for interaction-triggered motion.
+
+References: [R3F installation and compatibility](https://r3f.docs.pmnd.rs/getting-started/installation), [R3F performance scaling](https://github.com/pmndrs/react-three-fiber/blob/master/docs/advanced/scaling-performance.mdx), [R3F performance pitfalls](https://r3f.docs.pmnd.rs/advanced/pitfalls), [Three.js MeshPhysicalMaterial](https://threejs.org/docs/#api/en/materials/MeshPhysicalMaterial), [W3C reduced motion technique](https://www.w3.org/WAI/WCAG22/Techniques/css/C39.html).

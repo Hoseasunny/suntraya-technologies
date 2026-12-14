@@ -1,6 +1,9 @@
+import { lazy, Suspense } from 'react'
 import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Boxes, Code2, Database, Workflow } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import './HomePage.css'
+
+const Hero3DScene = lazy(() => import('./Hero3DScene'))
 
 const services = [
   {
@@ -35,32 +38,7 @@ const stages = [
 ]
 
 function HeroScene() {
-  return (
-    <div className="hero-scene" role="img" aria-label="A three-dimensional glass structure connecting software systems and data">
-      <div className="scene-aura scene-aura-blue" />
-      <div className="scene-aura scene-aura-orange" />
-      <div className="scene-grid" />
-      <div className="scene-orbit orbit-one"><span /></div>
-      <div className="scene-orbit orbit-two"><span /></div>
-      <div className="scene-orbit orbit-three"><span /></div>
-      <div className="scene-platform platform-back" />
-      <div className="scene-platform platform-front" />
-      <div className="glass-cube">
-        <div className="cube-face cube-front"><span className="cube-mark">S</span><small>SUNTRAYA / CORE</small></div>
-        <div className="cube-face cube-back" />
-        <div className="cube-face cube-left" />
-        <div className="cube-face cube-right" />
-        <div className="cube-face cube-top" />
-        <div className="cube-face cube-bottom" />
-      </div>
-      <div className="scene-node node-code"><Code2 size={19}/><span>SOFTWARE</span><small>Build systems</small></div>
-      <div className="scene-node node-data"><Database size={19}/><span>DATA</span><small>Find direction</small></div>
-      <div className="scene-node node-flow"><Workflow size={18}/><span>CONNECTED</span><small>Useful outcomes</small></div>
-      <div className="scene-glint glint-one" />
-      <div className="scene-glint glint-two" />
-      <div className="scene-caption"><span>FIG. 01</span><i /> CONNECTED BY PURPOSE</div>
-    </div>
-  )
+  return <div className="hero-scene-wrap"><div className="hero-scene-label hero-scene-label-top"><span>01 / SYSTEMS IN MOTION</span><i /> REAL-TIME 3D</div><Suspense fallback={<div className="hero-scene-fallback"><div className="fallback-crystal"/><span>SOFTWARE × DATA</span></div>}><Hero3DScene /></Suspense><div className="hero-scene-label hero-scene-label-bottom"><span>SOFTWARE</span><i/><span>DATA</span><i/><span>CONNECTED BY PURPOSE</span></div></div>
 }
 
 function SoftwareVisual() {
