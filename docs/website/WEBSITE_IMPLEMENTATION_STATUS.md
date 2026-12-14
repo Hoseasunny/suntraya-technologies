@@ -67,3 +67,32 @@ Do not describe the website as fully production-ready until these are resolved:
 ## Scope boundary
 
 The current release is the public company website used to present services and acquire project enquiries. Do not add SaaS authentication, customer dashboards, subscriptions, billing or future cybersecurity products to this delivery phase.
+
+
+## 3D futuristic glassmorphism redesign — in progress
+
+**Implementation branch:** `feat/3d-futuristic-glassmorphism-homepage`  
+**Pull request:** [#17 — Build the 3D futuristic glassmorphism homepage](https://github.com/Hoseasunny/suntraya-technologies/pull/17)
+
+The first implementation pass replaces the previous editorial homepage treatment with a dark, dimensional glassmorphism system:
+
+- CSS 3D glass core with six independently positioned faces, orbit structures, depth planes, illuminated nodes and subtle motion.
+- Separate software-interface and data-visualisation compositions using translucent surfaces.
+- Dark navy environments with electric-blue lighting and controlled orange brand accents.
+- Updated homepage process, selected-work and closing CTA compositions.
+- Shared header, navigation, search panel and footer restyled to fit the new visual direction.
+- Existing company positioning, two service divisions, project descriptions/labels, routes and enquiry CTAs retained.
+
+### Technical choice
+
+The first 3D scene uses CSS 3D transforms and semantic DOM rather than adding a WebGL renderer. This avoids introducing a new runtime dependency before the value and cost of a full 3D engine have been demonstrated. The hero is still a layered 3D composition, with reduced-motion and small-screen simplification included.
+
+### Validation status
+
+- Pull request CI: running; no passing build claim until GitHub Actions completes.
+- Visual browser QA: pending.
+- Real-device mobile performance and accessibility checks: pending.
+- No merge or production deployment has been performed.
+- The current deployed GitHub Pages site remains the previous version until the redesign is reviewed and released.
+
+The next review must inspect the rendered homepage at desktop and mobile sizes, then correct any visual, layout, contrast or motion issues before applying this visual language to other routes.
