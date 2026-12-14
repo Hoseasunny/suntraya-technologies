@@ -1,6 +1,6 @@
 # SUNTRAYA content workspace
 
-This directory is the Markdown-first editorial source for the public website. Published articles in `content/insights/` are loaded at build time into the Research & Insights library; no database or paid CMS is required.
+This directory is the Markdown-first editorial source for the public website. Published articles in `content/insights/` are loaded at build time into the Insights library; no database or paid CMS is required.
 
 ## Publishing an insight
 
