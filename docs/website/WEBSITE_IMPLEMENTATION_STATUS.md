@@ -29,9 +29,9 @@ This document tracks implementation and release evidence. The research and strat
 
 ## Validation evidence
 
-The latest GitHub Actions run for the pull request completed successfully:
+The latest GitHub Actions run for the pull request completed successfully on commit `39d9e961439aaebb815e2c7c2f2736c5a0b79e6a`: [run 49323767281](https://github.com/Hoseasunny/suntraya-technologies/actions/runs/49323767281).
 
-- Worker/API tests: passed.
+- Worker/API tests: **13 passed**, including request-size enforcement, content-type validation and email-provider network failure handling.
 - Dependency audit: passed.
 - TypeScript and Vite production build: passed.
 - Pages artifact upload: passed.
