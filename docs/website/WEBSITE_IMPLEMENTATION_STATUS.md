@@ -7,6 +7,10 @@
 
 This document tracks implementation and release evidence. The research and strategy document remains the source of truth for positioning, brand, scope and acceptance criteria. The detailed experience and visual specification is in [WEBSITE_EXPERIENCE_AND_VISUAL_DESIGN_BLUEPRINT.md](WEBSITE_EXPERIENCE_AND_VISUAL_DESIGN_BLUEPRINT.md).
 
+## Updated visual direction — 14 December 2026
+
+The next visual implementation is now **dark, immersive, 3D futuristic glassmorphism**. The earlier editorial homepage is the current deployed baseline, not the final visual target. The research and implementation plan is documented in [3D_GLASSMORPHISM_IMPLEMENTATION_RESEARCH.md](3D_GLASSMORPHISM_IMPLEMENTATION_RESEARCH.md). The customer journeys, content scope, route structure and existing application architecture remain in force.
+
 ## Current implementation
 
 ### Completed in the current delivery branch
