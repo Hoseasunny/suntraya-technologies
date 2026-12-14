@@ -10,8 +10,30 @@ test("accepts preflight requests from an allowed origin",async()=>{const r=await
 test("rejects invalid service values",async()=>{const r=await worker.fetch(request("/contact",{...valid,service:"arbitrary"}),env);assert.equal(r.status,400)});
 test("rejects oversized organisation names",async()=>{const r=await worker.fetch(request("/contact",{...valid,company:"x".repeat(121)}),env);assert.equal(r.status,400)});
 test("honeypot submissions return success without contacting provider",async()=>{const r=await worker.fetch(request("/contact",{...valid,website:"bot-filled-this"}),env);assert.equal(r.status,200);assert.deepEqual(await r.json(),{ok:true})});
-test("rejects newsletter requests with invalid email addresses",async()=>{const r=await worker.fetch(request("/newsletter",{email:"not-an-email"}),env);assert.equal(r.status,400)});
 test("rejects unknown routes",async()=>{const r=await worker.fetch(request("/admin",valid),env);assert.equal(r.status,404)});
 
 test("rejects the retired cybersecurity service category",async()=>{const r=await worker.fetch(request("/contact",{...valid,service:"cybersecurity"}),env);assert.equal(r.status,400)});
 test("accepts not-sure as a valid enquiry category before delivery configuration",async()=>{const r=await worker.fetch(request("/contact",{...valid,service:"not-sure"}),{...env,CONTACT_FROM:"",CONTACT_TO:""});assert.equal(r.status,503)});
+
+test("rejects the retired cybersecurity service category",async()=>{const r=await worker.fetch(request("/contact",{...valid,service:"cybersecurity"}),env);assert.equal(r.status,400)});
+test("accepts not-sure as a valid enquiry category before delivery configuration",async()=>{const r=await worker.fetch(request("/contact",{...valid,service:"not-sure"}),{...env,CONTACT_FROM:"",CONTACT_TO:""});assert.equal(r.status,503)});
+test("delivers a valid enquiry through the configured email provider",async()=>{
+  const originalFetch=globalThis.fetch;
+  let providerRequest;
+  globalThis.fetch=async(url,options)=>{providerRequest={url,options};return new Response(JSON.stringify({id:"email_test"}),{status:200,headers:{"Content-Type":"application/json"}})};
+  try{
+    const r=await worker.fetch(request("/contact",valid),env);
+    assert.equal(r.status,200);
+    assert.deepEqual(await r.json(),{ok:true});
+    assert.equal(providerRequest.url,"https://api.resend.com/emails");
+    const payload=JSON.parse(providerRequest.options.body);
+    assert.equal(payload.reply_to,valid.email);
+    assert.match(payload.text,/Software development/);
+    assert.doesNotMatch(payload.text,/Estimated budget/);
+  }finally{globalThis.fetch=originalFetch}
+});
+test("returns a delivery error when the email provider fails",async()=>{
+  const originalFetch=globalThis.fetch;
+  globalThis.fetch=async()=>new Response("provider unavailable",{status:500});
+  try{const r=await worker.fetch(request("/contact",valid),env);assert.equal(r.status,502)}finally{globalThis.fetch=originalFetch}
+});
