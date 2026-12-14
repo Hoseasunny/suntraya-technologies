@@ -79,3 +79,22 @@ test("returns a delivery error when the email provider fails",async()=>{
     assert.equal(r.status,502);
   }finally{globalThis.fetch=originalFetch}
 });
+
+test("rejects oversized streamed JSON even when Content-Length is absent",async()=>{
+  const body=JSON.stringify({...valid,message:"x".repeat(13000)});
+  const r=await worker.fetch(new Request("https://api.suntraya.example/contact",{method:"POST",headers:{Origin:origin,"Content-Type":"application/json"},body}),env);
+  assert.equal(r.status,413);
+});
+test("rejects non-JSON content types that merely contain the JSON token",async()=>{
+  const r=await worker.fetch(new Request("https://api.suntraya.example/contact",{method:"POST",headers:{Origin:origin,"Content-Type":"application/jsonp"},body:JSON.stringify(valid)}),env);
+  assert.equal(r.status,415);
+});
+test("returns a controlled delivery error when the provider request throws",async()=>{
+  const originalFetch=globalThis.fetch;
+  globalThis.fetch=async()=>{throw new Error("network unavailable")};
+  try{
+    const r=await worker.fetch(request("/contact",valid),env);
+    assert.equal(r.status,502);
+    assert.deepEqual(await r.json(),{error:"Message delivery is temporarily unavailable."});
+  }finally{globalThis.fetch=originalFetch}
+});
